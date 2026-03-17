@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Pitus · Letter</title>
+<style>
+  /* Body & Background */
+  body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background-color: #f5ead6; /* warm beige-sand */
+    color: #4b2e2e;
+    overflow-x: hidden;
+  }
+
+  /* Scrollable container */
+  .container {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  /* Love images */
+  .love-image {
+    width: 100%;
+    margin: 20px 0;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  /* Letter */
+  .letter {
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 20px;
+    background: rgba(255, 240, 235, 0.8);
+    border-radius: 20px;
+    border-left: 6px solid #ff8aaa;
+    position: relative;
+  }
+
+  /* Happy birthday ending */
+  .ending {
+    text-align: center;
+    font-size: 22px;
+    margin: 40px 0 60px;
+    color: #ff4d88;
+    font-weight: bold;
+  }
+
+  /* Scrollbar (optional) */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f5ead6;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ff8aaa;
+    border-radius: 10px;
+  }
+
+  /* Next button */
+  .next-btn {
+    display: block;
+    margin: 0 auto 60px;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: 500;
+    background: #ff8aaa;
+    color: white;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255,138,170,0.3);
+    transition: all 0.3s ease;
+  }
+  .next-btn:hover {
+    background: #ff749c;
+    transform: translateY(-2px);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Love Images before the letter -->
+  <img class="love-image" src="https://i.postimg.cc/P5mcGPHJ/Screenshot-2026-03-17-14-39-38-18-1c337646f29875672b5a61192b9010f9.jpg" alt="Love Image 1">
+  <img class="love-image" src="https://i.postimg.cc/V6dPcm4x/Screenshot-2026-03-17-14-39-17-87-1c337646f29875672b5a61192b9010f9.jpg" alt="Love Image 2">
+  <img class="love-image" src="https://i.postimg.cc/sx78VXWP/Screenshot-2026-03-17-14-41-01-01-1c337646f29875672b5a61192b9010f9.jpg" alt="Love Image 3">
+
+  <!-- Letter -->
+  <div class="letter" id="letter">
+প্রিয় পিটুশ,<br>
+ভালোবাসি🥀<br>
+আজ তোমাকে নিয়ে লিখতে বসেছি।<br>
+আজ তোমার জন্মদিন। জানিনা আমার দেয়া এই ছোট্ট website টা তোমার ভালো লেগেছে কিনা🙃<br>
+কিন্তু আমি অনেক ভালোবেসে তোমার জন্যে বানিয়েছি🙃<br>
+অনেক বকাবকি করি তোমাকে তাইনা ময়না?🙃 একটু সামলে নিয়ে রেখো তোমার কাছে আমাকে🌸<br>
+রেগে যায় হয়তো অনেক, কিন্তু একটু সামলে রেখো আমায় 🙃<br>
+আমি চলে যেতে চাইলে ধরে রেখো, মরে যেতে চাইলে বাঁচিয়ে রেখো, সরে যেতে চাইলে বেঁধে রেখো, তাও তোমার করেই রেখো পাখি🙃 আমি তোমাকে অনেক ভালোবাসি ময়না আমার🙃<br>
+আমার সাথে থেকো সবসময় 🤍<br>
+আমার বাচ্চার আম্মু বানাতে চায় তোমাকে অর্থী 🙃<br>
+ভালোবাসি তোমাকে অর্থী🙃🤍🌸<br><br>
+আমি ভুল হলেও তোমার, ফুল হলেও তোমার✨<br><br>
+ইতি তোমারই,<br>
+মিমো🙃
+  </div>
+
+  <!-- Ending -->
+  <div class="ending">
+    🎉 Happy 18th Birthday, Pitus!<br>
+    All the best wishes from my heart 💖
+  </div>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop></audio>
+
+<script>
+// Play music if stored from page 4
+window.addEventListener('load', () => {
+    const music = document.getElementById('bgMusic');
+    const src = sessionStorage.getItem('bgMusicSrc') || 'https://drive.google.com/uc?export=download&id=1RnqnBNsvfd7HNHo0DM1mKuy8GnQ75OW2';
+    if(src){
+        music.src = src;
+        music.play().catch(() => {
+            // Mobile fallback: play on first tap
+            document.body.addEventListener('click', () => music.play(), { once: true });
+        });
+    }
+});
+</script>
+
+</body>
+</html>

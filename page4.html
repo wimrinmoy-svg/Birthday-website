@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page 4 · Our Chat</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff0f5;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating images */
+.pic {
+  position: absolute;
+  width: 120px;
+  max-width: 25vw;
+  border-radius: 50%;
+  border: 3px solid #ff8aaa;
+  box-shadow: 0 5px 15px rgba(255,138,170,0.3);
+  z-index: 2;
+  transition: opacity 1s;
+}
+
+/* Floating chat lines */
+.chat-line {
+  position: absolute;
+  background: #ffe2eb;
+  color: #b34167;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  max-width: 180px;
+  opacity: 0;
+  transition: opacity 0.5s;
+  white-space: normal;
+  word-wrap: break-word;
+  pointer-events: none;
+  z-index: 3;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* Next Button */
+.button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff8aaa;
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 60px;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 4;
+  opacity: 0; /* hidden initially */
+}
+
+.button:hover { background:#ff749c; }
+
+.arrow {
+  display: inline-block;
+  animation: moveArrow 1s infinite;
+}
+
+@keyframes moveArrow {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+/* Mobile */
+@media (max-width:500px){
+  .pic { width: 90px; }
+  .chat-line { font-size: 12px; max-width: 140px; }
+}
+</style>
+</head>
+<body>
+
+<img src="https://i.postimg.cc/kMRGCcRL/Screenshot-2026-03-17-13-20-01-72-965bbf4d18d205f782c6b8409c5773a4.jpg" class="pic" id="orthiPic">
+<img src="https://i.postimg.cc/MZgcf48x/IMG-20260316-131537-270.webp" class="pic" id="mimoPic">
+
+<button class="button" onclick="nextPage()">
+  <span>Next →</span>
+  <span class="arrow">→</span>
+</button>
+
+<script>
+const mimo = document.getElementById('mimoPic');
+const orthi = document.getElementById('orthiPic');
+
+const chatPairs = [
+  ["moina ektu asho nah amar kase, tomake ettu chumu khabo🥺", "Ehhhh sokh koto.. chumu khabeh🙄"],
+  ["Ettu ador korte dew nahh😭", "Soro toh, Vallagce na amar😏"],
+  ["Dudu khabo😐", "Aste khaba kintu.. eto ador korte essa kore kn?🥹"],
+  ["Ummmmmmahhhhhh 🫠", "I Love you too Mimo amar🫠"],
+  ["Mona tomar dudu gulo onnek soft🫠", "isss dustu kothakar🫠"],
+  ["acca ektu Kamre dei?🫠", "Dur ho kuttar bacca😒"],
+  ["kache ashoo naaa😭", "Potka fatai deboh ekdom kase asle🔪"],
+  ["I love youuuu😭", "Love you tooo amar cotto sootan tah🦥"],
+  ["😚😚😚😘", "🤭🤭"]
+];
+
+// Random movement setup
+function getSafePosition(pic) {
+  const w = pic.offsetWidth;
+  const h = pic.offsetHeight;
+  return {
+    x: Math.random()*(window.innerWidth - w - 20) + 10,
+    y: Math.random()*(window.innerHeight - h - 60) + 50
+  };
+}
+
+// Move pics randomly but mimo follows Orthi
+let orthiPos = {x:0, y:0};
+let mimoPos = {x:0, y:0};
+
+function movePics() {
+  // Update Orthi randomly every few seconds
+  if(!orthi.nextMoveTime || Date.now() > orthi.nextMoveTime){
+    const pos = getSafePosition(orthi);
+    orthi.targetX = pos.x;
+    orthi.targetY = pos.y;
+    orthi.nextMoveTime = Date.now() + 4000 + Math.random()*2000; // next move in 4-6s
+  }
+
+  // Smoothly move Orthi
+  orthiPos.x += (orthi.targetX - orthiPos.x)*0.02;
+  orthiPos.y += (orthi.targetY - orthiPos.y)*0.02;
+  orthi.style.left = orthiPos.x + 'px';
+  orthi.style.top = orthiPos.y + 'px';
+
+  // Mimo follows Orthi
+  mimoPos.x += (orthiPos.x + 50 - mimoPos.x)*0.02;
+  mimoPos.y += (orthiPos.y + 50 - mimoPos.y)*0.02;
+  // constrain inside screen
+  mimoPos.x = Math.min(Math.max(mimoPos.x, 10), window.innerWidth - mimo.offsetWidth - 10);
+  mimoPos.y = Math.min(Math.max(mimoPos.y, 50), window.innerHeight - mimo.offsetHeight - 10);
+  mimo.style.left = mimoPos.x + 'px';
+  mimo.style.top = mimoPos.y + 'px';
+
+  requestAnimationFrame(movePics);
+}
+
+// Create chat line
+function createChatLine(text, targetPic, duration=4000){
+  return new Promise(resolve=>{
+    const line = document.createElement('div');
+    line.className='chat-line';
+    line.textContent=text;
+    document.body.appendChild(line);
+
+    function updatePos(){
+      const rect = targetPic.getBoundingClientRect();
+      const x = Math.min(Math.max(rect.left + rect.width/2 - line.offsetWidth/2, 5), window.innerWidth - line.offsetWidth - 5);
+      const y = Math.min(Math.max(rect.top - line.offsetHeight - 10, 5), window.innerHeight - line.offsetHeight - 5);
+      line.style.left = x + 'px';
+      line.style.top = y + 'px';
+      requestAnimationFrame(updatePos);
+    }
+    updatePos();
+
+    line.style.opacity=1;
+
+    setTimeout(()=>{
+      line.style.opacity=0;
+      setTimeout(()=>{ line.remove(); resolve(); }, 500);
+    }, duration);
+  });
+}
+
+// Sequential chat with proper timing & final button
+async function startChat() {
+  for(let pair of chatPairs){
+    await createChatLine(pair[0], mimo, 4000);
+    await new Promise(r=>setTimeout(r, 700));
+    await createChatLine(pair[1], orthi, 4000);
+    await new Promise(r=>setTimeout(r, 2000));
+  }
+
+  // Fade out pics
+  mimo.style.opacity = 0;
+  orthi.style.opacity = 0;
+
+  // Show next button in center
+  setTimeout(showNextButton, 1200);
+}
+
+// Show next page button in center
+function showNextButton() {
+  const btn = document.querySelector('.button');
+  btn.style.position = 'absolute';
+  btn.style.top = '50%';
+  btn.style.left = '50%';
+  btn.style.transform = 'translate(-50%, -50%)';
+  btn.style.display = 'inline-flex';
+  btn.style.opacity = 1;
+}
+
+// Start after images fully loaded
+let imagesLoaded=0;
+function checkStart(){
+  imagesLoaded++;
+  if(imagesLoaded>=2){
+    orthiPos.x = orthi.offsetLeft;
+    orthiPos.y = orthi.offsetTop;
+    mimoPos.x = mimo.offsetLeft;
+    mimoPos.y = mimo.offsetTop;
+    movePics();
+    startChat();
+  }
+}
+
+mimo.onload=checkStart;
+orthi.onload=checkStart;
+
+// Next page
+function nextPage(){ window.location.href='page5.html'; }
+
+</script>
+</body>
+</html>

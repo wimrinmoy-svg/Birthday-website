@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orthi & Mimo · Our Story</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fff5f7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 680px;
+  width: 100%;
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 20px 40px rgba(254, 127, 156, 0.15);
+  padding: 40px;
+  border: 1px solid #ffe2eb;
+}
+
+/* Header */
+h1 {
+  font-size: 28px;
+  color: #b34167;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 span {
+  background: #ffe2eb;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 16px;
+  color: #b34167;
+  font-weight: 400;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* Story Card */
+.story-card {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: #fff9fb;
+  border-radius: 20px;
+  border: 1px solid #ffe2eb;
+  transition: all 0.2s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.story-card:hover {
+  background: #fff0f5;
+  border-color: #ffb6c1;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card animation delays */
+.story-card:nth-child(1) { animation-delay: 0.5s; }
+.story-card:nth-child(2) { animation-delay: 1s; }
+.story-card:nth-child(3) { animation-delay: 1.5s; }
+.story-card:nth-child(4) { animation-delay: 2s; }
+
+/* Date Column */
+.date-column {
+  min-width: 100px;
+}
+
+.month {
+  font-size: 16px;
+  font-weight: 500;
+  color: #b34167;
+}
+
+.day {
+  font-size: 32px;
+  font-weight: 500;
+  color: #ff8aaa;
+  margin: 4px 0 2px;
+}
+
+.year {
+  font-size: 14px;
+  color: #ffb1c1;
+}
+
+/* Content Column */
+.content-column {
+  flex: 1;
+}
+
+.event-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #b34167;
+  margin-bottom: 8px;
+}
+
+.event-desc {
+  color: #7f5a6b;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 20px;
+  color: #ffb6c1;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: #ffe2eb;
+}
+
+/* Counter */
+.counter-box {
+  background: #fff0f5;
+  border-radius: 60px;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0 20px;
+  border: 1px solid #ffd9e3;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.8s ease 2.5s forwards;
+}
+
+.counter-text {
+  color: #7f5a6b;
+  font-size: 15px;
+}
+
+.counter-number {
+  background: white;
+  padding: 8px 16px;
+  border-radius: 40px;
+  color: #b34167;
+}
+
+/* Button */
+.button {
+  background: #ff8aaa;
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 60px;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.8s ease 2.8s forwards;
+}
+
+/* Arrow animation */
+.arrow {
+  display: inline-block;
+  animation: moveArrow 1s infinite;
+}
+
+@keyframes moveArrow {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+/* Soft pulse ring */
+.button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 60px;
+  border: 2px solid rgba(255, 138, 170, 0.5);
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .container { padding: 24px; }
+  .story-card { flex-direction: column; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>✦ orthi & mimo <span>18</span></h1>
+
+<div class="timeline">
+
+<div class="story-card">
+  <div class="date-column">
+    <div class="month">MAY</div>
+    <div class="day">14</div>
+    <div class="year">2025</div>
+  </div>
+  <div class="content-column">
+    <div class="event-title">the beginning</div>
+    <div class="event-desc">Confessed my heart to Orthi. The day everything changed.</div>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="date-column">
+    <div class="month">JUN</div>
+    <div class="day">08</div>
+    <div class="year">2025</div>
+  </div>
+  <div class="content-column">
+    <div class="event-title">first meeting</div>
+    <div class="event-desc">We met for the first time. Held hands, shared our first hug.</div>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="date-column">
+    <div class="month">AUG</div>
+    <div class="day">12</div>
+    <div class="year">2025</div>
+  </div>
+  <div class="content-column">
+    <div class="event-title">second meeting</div>
+    <div class="event-desc">Our love grew deeper with every moment.</div>
+  </div>
+</div>
+
+<div class="story-card">
+  <div class="date-column">
+    <div class="month">SEP</div>
+    <div class="day">04</div>
+    <div class="year">2025</div>
+  </div>
+  <div class="content-column">
+    <div class="event-title">walking together</div>
+    <div class="event-desc">A quiet evening, just walking hand in hand.</div>
+  </div>
+</div>
+
+</div>
+
+<div class="divider">
+  <span class="divider-line"></span>
+  ❤
+  <span class="divider-line"></span>
+</div>
+
+<div class="counter-box">
+  <div class="counter-text">since we became us</div>
+  <div class="counter-number" id="daysCount">0 days</div>
+</div>
+
+<!-- Updated button -->
+<button class="button" onclick="nextPage()">
+  <span>Continue to next page</span>
+  <span class="arrow">→</span>
+</button>
+
+</div>
+
+<script>
+function updateDayCounter(){
+  const start = new Date(2025,4,14);
+  const today = new Date();
+  start.setHours(0,0,0,0);
+  today.setHours(0,0,0,0);
+
+  const diff = Math.floor((today - start)/(1000*60*60*24));
+  document.getElementById("daysCount").textContent = diff + " days";
+}
+
+updateDayCounter();
+
+function nextPage(){
+  window.location.href="page3.html";
+}
+</script>
+
+</body>
+</html>
